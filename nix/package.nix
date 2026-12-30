@@ -1,19 +1,19 @@
 { stdenv, fetchurl, lib, autoPatchelfHook, glibc, libxcb, coreutils, jit ? false }:
 
 let
-  version = "pi-bolt-v1.7.3";
+  version = "pi-bolt-v1.7.4";
   platform = if stdenv.hostPlatform.isDarwin then "darwin" else "linux";
   architecture = if stdenv.hostPlatform.isAarch64 then "arm64" else "x64";
   variant = if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then "x64-baseline" else architecture;
   releaseVariant = if jit && architecture == "x64" then "x64-jit" else variant + lib.optionalString jit "-jit";
   name = "pi-bolt" + lib.optionalString jit "-jit";
   hashes = {
-    "linux-x64-baseline" = "sha256-VkuyGEmjBJzibuktO4dzoIN9+a33btCcDyXBuZ/i3l4=";
-    "linux-arm64" = "sha256-agTa1Cb6ltMNTJZw7pebY1PSF844zl0JAaHEN2gQWSU=";
-    "darwin-arm64" = "sha256-G9RaUfwNu6sSMoQVQgM13/TTJp7wOQAq6fc6zeJKkko=";
-    "linux-x64-jit" = "sha256-PxGwindvy5vt9yki2S4wHNMG76sOVTQlaCzmKqpwVB8=";
-    "linux-arm64-jit" = "sha256-Tau1MyWDq6QeQYYf/+cNTIIEg4Ah2ZKHluLhc8MUT5c=";
-    "darwin-arm64-jit" = "sha256-FRC7xHILl9ozqtTEQPomhu/gjVqVZuokA4ey5doaB3k=";
+    "linux-x64-baseline" = "sha256-ttw70D6lEqeWmAbZKN16Dfla9X50OOxc9hqQnW8pglo=";
+    "linux-arm64" = "sha256-YmKeobuRQyyjLVhc+5z+5WoSZXzg63v+bid/N8PsfU8=";
+    "darwin-arm64" = "sha256-K9XGqo+eHyelX/3KgSLykw+QZfpT+Y/pW9itHvA3zkw=";
+    "linux-x64-jit" = "sha256-Pc+Ab3XlaWL8+g5WQO5VXXzhZrpgC1+qUw/fWI7wXsI=";
+    "linux-arm64-jit" = "sha256-zacQ3nJ9L3NO1/thvnSTb+kLIaUCL3NWCAUTAnDAkEg=";
+    "darwin-arm64-jit" = "sha256-f7RAkQ7ETWWj3fW1hlVh0EJh1frOS+QS5Ik1b9NC/Aw=";
   };
 in
 stdenv.mkDerivation {
